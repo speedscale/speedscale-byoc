@@ -10,12 +10,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
     "azureblob": {"env": ["AZURE_BLOB_URL=https://validation.blob.core.windows.net", "AZURE_CONNECTION_STRING=DefaultEndpointsProtocol=https;AccountName=validation;AccountKey=dmFsaWRhdGlvbg==;EndpointSuffix=core.windows.net"]},
+    "azureblob-by-service": {"chart": "azureblob", "helm": ["--set", "byServiceLayout.enabled=true"], "env": ["AZURE_BLOB_URL=https://validation.blob.core.windows.net", "AZURE_CONNECTION_STRING=DefaultEndpointsProtocol=https;AccountName=validation;AccountKey=dmFsaWRhdGlvbg==;EndpointSuffix=core.windows.net"]},
     "datadog": {"env": ["DD_API_KEY=" + "0" * 32]},
     "dynatrace": {"env": ["DT_API_TOKEN=dt0c01.validation"]},
     "elasticsearch": {},
     "fluentbit-gcs": {"env": ["AWS_ACCESS_KEY_ID=validation", "AWS_SECRET_ACCESS_KEY=validation"]},
     "fluentbit-s3": {"env": ["AWS_ACCESS_KEY_ID=validation", "AWS_SECRET_ACCESS_KEY=validation"]},
+    "fluentbit-s3-by-service": {"chart": "fluentbit-s3", "helm": ["--set", "byServiceLayout.enabled=true"], "env": ["AWS_ACCESS_KEY_ID=validation", "AWS_SECRET_ACCESS_KEY=validation"]},
     "gcs": {},
+    "gcs-by-service": {"chart": "gcs", "helm": ["--set", "byServiceLayout.enabled=true"]},
     "grafana": {},
     "kafka": {},
     "newrelic": {"env": ["NEW_RELIC_LICENSE_KEY=validation"]},

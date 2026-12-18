@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.0] - 2026-12-18
+
+- Add `byServiceLayout.enabled`, off by default, to write one service per object under `namespace=<namespace>/app=<service>/`. It needs Forwarder `FORWARDER_VERSION_TBD` or later with `otel_byoc_prefix: true` on the exporter for this collector.
+
 ## [1.3.0] - 2026-09-22
 
 - Add Secret-backed service-account keys and Workload Identity Federation for self-hosted Kubernetes, with separate collector and reader credentials.

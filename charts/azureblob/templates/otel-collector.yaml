@@ -1,3 +1,5 @@
+{{- /* helm upgrade --reuse-values leaves out values that the installed chart did not have. */}}
+{{- $byService := (.Values.byServiceLayout).enabled | default false -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -12,15 +14,35 @@ data:
         protocols:
           grpc:
             endpoint: 0.0.0.0:4317
+            {{- if $byService }}
+            include_metadata: true
+            {{- end }}
           http:
             endpoint: 0.0.0.0:4318
+            {{- if $byService }}
+            include_metadata: true
+            {{- end }}
 
     processors:
       memory_limiter:
         check_interval: 1s
+        {{- if $byService }}
+        # Follows resources.limits.memory, because this layout holds more records.
+        limit_percentage: 75
+        spike_limit_percentage: 25
+        {{- else }}
         limit_mib: 400
         spike_limit_mib: 80
+        {{- end }}
+      {{- if $byService }}
+      batch:
+        metadata_keys: [x-speedscale-byoc-prefix]
+        metadata_cardinality_limit: {{ .Values.byServiceLayout.metadataCardinalityLimit | default 10000 }}
+        send_batch_size: {{ .Values.byServiceLayout.sendBatchSize | default 1000 }}
+        timeout: {{ .Values.byServiceLayout.timeout | default "30s" }}
+      {{- else }}
       batch: {}
+      {{- end }}
 
     exporters:
       # Write RRPair blobs directly to Azure Blob Storage via the collector's
@@ -35,6 +57,20 @@ data:
         container:
           logs: {{ .Values.azure.container | quote }}
         format: json
+        {{- if $byService }}
+        compression: gzip
+        # The exporter rewrites digits in namespace and service names when its
+        # time parser is on, so the template formats the time itself, in UTC.
+        # Readers prune by write time. The observed time is close to it; the
+        # record time is when the traffic happened, which can be much older.
+        # The nanoseconds and the record count keep names unique: the exporter's
+        # random suffix repeats, and a blob with the same name is overwritten.
+        # Records without the prefix keep the exporter's default name.
+        blob_name_format:
+          template_enabled: true
+          time_parser_enabled: false
+          logs_format: '{{ `{{$t := (getLogRecord . 0 0 0).ObservedTimestamp.AsTime.UTC}}{{with getResourceLogAttr . 0 "speedscale.byoc.prefix"}}byoc/{{.}}/{{$t.Format "year=2006/month=01/day=02/hour=15/minute=04/logs_15_04_05.000000000"}}_{{$.LogRecordCount}}.json{{else}}{{$t.Format "2006/01/02/logs_15_04_05.json"}}{{end}}` }}'
+        {{- end }}
         sending_queue:
           enabled: true
           queue_size: {{ .Values.delivery.queueSize }}
@@ -77,7 +113,7 @@ spec:
       labels:
         app: otel-collector
       annotations:
-        checksum/config: {{ toYaml .Values | sha256sum }}
+        checksum/config: {{ toYaml (ternary .Values (omit .Values "byServiceLayout") $byService) | sha256sum }}
     spec:
       automountServiceAccountToken: false
       securityContext:
