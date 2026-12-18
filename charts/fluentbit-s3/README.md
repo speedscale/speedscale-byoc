@@ -275,16 +275,20 @@ A bucket listing then shows every namespace and service, and when each had traff
 
 Before you enable it:
 
-- **Upgrade the Forwarder first.** This layout needs Speedscale Forwarder `FORWARDER_VERSION_TBD` or later, which sends one export per service. With an older Forwarder, records are not separated and the keys have no valid service name.
+- **Upgrade the Forwarder first.** This layout needs Speedscale Forwarder `FORWARDER_VERSION_TBD` or later, which sends one export per service. With an older Forwarder nothing is lost, but the layout does not work. Objects go to `<s3.prefix>/year=YYYY/...`, the key shape without this option, and each object mixes services.
 - **Check your reader.** Use a proxymock release that reads the `namespace=/app=` layout without a workload list.
-- **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to 30 seconds before it writes them. A collector crash can lose the records in that window.
+- **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to `byServiceLayout.timeout` before it writes them. A collector crash can lose the records in that window.
+- **Size the collector memory.** Set `resources.limits.memory` to at least 6 x records per second x average record size x `byServiceLayout.timeout` in seconds. For 1,000 records per second of 3.5 KB and 30 seconds that is 630 MB, so use `1Gi`; the default `512Mi` is too small for that load. A shorter timeout needs less memory and makes more objects. When memory is short the collector refuses data: the Forwarder retries, its queue of 256 records fills, and it drops new records and counts them as `queue_full`.
+- **Update Athena and Glue.** Keys move under `namespace=`, so tables and partitions located at `byoc/year=...` get no new data.
+- **Check the outage buffer.** `delivery.queueSize` counts objects, and this layout writes at least one object per active service every 30 seconds. With the default 1,000 the queue covers about 5 minutes of a storage outage for 100 services and 30 seconds for 1,000. Raise it for more services.
 
 Object times are UTC and objects are gzip-compressed. A record with no namespace or service uses the name `undefined`. Characters other than letters, digits, `-`, `_`, `.` and `~` are URL-escaped in the key. Existing objects are not moved. This option needs no workload list and cannot be combined with `layout.enabled`.
 
 | Key | Default | Description |
 |---|---|---|
 | `byServiceLayout.enabled` | `false` | Write one service per object under `namespace=<namespace>/app=<service>/` |
-| `byServiceLayout.sendBatchSize` | `10000` | Records of one service that trigger a write before the 30-second timeout. A higher value makes fewer objects and uses more collector memory. |
+| `byServiceLayout.timeout` | `30s` | Longest time the collector holds a service's records before it writes them |
+| `byServiceLayout.sendBatchSize` | `1000` | Records of one service that trigger a write before the timeout. A higher value makes fewer objects and uses more collector memory. |
 | `byServiceLayout.metadataCardinalityLimit` | `10000` | Most namespace and service pairs the collector accepts until it restarts. It rejects records of further services. |
 
 ## Athena / Glue integration

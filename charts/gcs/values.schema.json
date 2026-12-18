@@ -84,6 +84,7 @@
       "additionalProperties": false,
       "properties": {
         "enabled": {"type": "boolean", "description": "Write one service per object under namespace=<ns>/app=<service>/"},
+        "timeout": {"type": "string", "pattern": "^[0-9]+(ms|s|m)$"},
         "sendBatchSize": {"type": "integer", "minimum": 1},
         "metadataCardinalityLimit": {"type": "integer", "minimum": 1}
       }

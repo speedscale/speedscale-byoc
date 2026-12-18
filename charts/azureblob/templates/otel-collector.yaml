@@ -26,14 +26,20 @@ data:
     processors:
       memory_limiter:
         check_interval: 1s
+        {{- if $byService }}
+        # Follows resources.limits.memory, because this layout holds more records.
+        limit_percentage: 75
+        spike_limit_percentage: 25
+        {{- else }}
         limit_mib: 400
         spike_limit_mib: 80
+        {{- end }}
       {{- if $byService }}
       batch:
         metadata_keys: [x-speedscale-byoc-prefix]
         metadata_cardinality_limit: {{ .Values.byServiceLayout.metadataCardinalityLimit | default 10000 }}
-        send_batch_size: {{ .Values.byServiceLayout.sendBatchSize | default 10000 }}
-        timeout: 30s
+        send_batch_size: {{ .Values.byServiceLayout.sendBatchSize | default 1000 }}
+        timeout: {{ .Values.byServiceLayout.timeout | default "30s" }}
       {{- else }}
       batch: {}
       {{- end }}

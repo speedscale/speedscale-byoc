@@ -33,12 +33,15 @@ for chart in ("fluentbit-s3", "gcs", "azureblob"):
     # helm upgrade --reuse-values renders without the new default values.
     assert template(chart, "byServiceLayout=null").stdout == template(chart).stdout
     config = collector(chart, "byServiceLayout.enabled=true")
-    assert config == collector(chart, "byServiceLayout.sendBatchSize=null", "byServiceLayout.metadataCardinalityLimit=null", "byServiceLayout.enabled=true")
+    assert config == collector(chart, "byServiceLayout.timeout=null", "byServiceLayout.sendBatchSize=null", "byServiceLayout.metadataCardinalityLimit=null", "byServiceLayout.enabled=true")
     protocols = config["receivers"]["otlp"]["protocols"]
     assert protocols["grpc"]["include_metadata"] and protocols["http"]["include_metadata"]
     batch = config["processors"]["batch"]
     assert batch["metadata_keys"] == ["x-speedscale-byoc-prefix"]
     assert batch["timeout"] == "30s"
+    assert collector(chart, "byServiceLayout.enabled=true", "byServiceLayout.timeout=10s")["processors"]["batch"]["timeout"] == "10s"
+    limiter = config["processors"]["memory_limiter"]
+    assert limiter["limit_percentage"] == 75 and "limit_mib" not in limiter, f"{chart}: the limiter must follow the pod memory"
     assert batch["metadata_cardinality_limit"] > 1000
     exporters = config["exporters"]
     if chart == "fluentbit-s3":
