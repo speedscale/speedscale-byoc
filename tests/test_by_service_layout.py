@@ -11,7 +11,7 @@ PREFIX = "speedscale.byoc.prefix"
 # The Azure exporter rewrites digits in service names unless the template formats the time itself.
 AZURE_FORMAT = (
     'byoc/{{getResourceLogAttr . 0 "speedscale.byoc.prefix"}}/'
-    "{{$t := (getLogRecord . 0 0 0).Timestamp.AsTime.UTC}}"
+    "{{$t := (getLogRecord . 0 0 0).ObservedTimestamp.AsTime.UTC}}"
     '{{$t.Format "year=2006/month=01/day=02/hour=15/minute=04/logs_15_04_05.json"}}'
 )
 

@@ -61,10 +61,12 @@ data:
         compression: gzip
         # The exporter rewrites digits in namespace and service names when its
         # time parser is on, so the template formats the time itself, in UTC.
+        # Readers prune by write time. The observed time is close to it; the
+        # record time is when the traffic happened, which can be much older.
         blob_name_format:
           template_enabled: true
           time_parser_enabled: false
-          logs_format: '{{ `byoc/{{getResourceLogAttr . 0 "speedscale.byoc.prefix"}}/{{$t := (getLogRecord . 0 0 0).Timestamp.AsTime.UTC}}{{$t.Format "year=2006/month=01/day=02/hour=15/minute=04/logs_15_04_05.json"}}` }}'
+          logs_format: '{{ `byoc/{{getResourceLogAttr . 0 "speedscale.byoc.prefix"}}/{{$t := (getLogRecord . 0 0 0).ObservedTimestamp.AsTime.UTC}}{{$t.Format "year=2006/month=01/day=02/hour=15/minute=04/logs_15_04_05.json"}}` }}'
         {{- end }}
         sending_queue:
           enabled: true
