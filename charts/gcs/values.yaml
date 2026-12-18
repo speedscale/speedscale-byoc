@@ -49,6 +49,7 @@ reader:
   rbac:
     create: false
     subjects: []
+
 byServiceLayout:
   # Write one service per object under namespace=<ns>/app=<service>/ so a
   # bucket listing shows the services. Also needs otel_byoc_prefix: true on the

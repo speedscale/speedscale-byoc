@@ -197,7 +197,7 @@ aws s3 cp "$(aws s3 ls s3://my-rrpair-archive --recursive | tail -1 | awk '{prin
 
 **`EXPORTERS` is null or missing `byoc_s3`**
 
-Values weren't applied. Pass `forwarder.exporters.byoc_s3.*` on `helm upgrade`, then restart: `kubectl -n speedscale rollout restart deploy/speedscale-forwarder`.
+Values weren't applied. Pass `forwarder.exporters.byoc_s3.*` on `helm upgrade`, then restart the operator: `kubectl -n speedscale rollout restart deploy/speedscale-operator`. The operator gives the Forwarder its exporters only when the operator starts, so a Forwarder restart alone changes nothing.
 
 **OTel Collector not receiving records**
 

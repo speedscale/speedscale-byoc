@@ -12,7 +12,7 @@ PREFIX = "speedscale.byoc.prefix"
 AZURE_FORMAT = (
     "{{$t := (getLogRecord . 0 0 0).ObservedTimestamp.AsTime.UTC}}"
     '{{with getResourceLogAttr . 0 "speedscale.byoc.prefix"}}byoc/{{.}}/'
-    '{{$t.Format "year=2006/month=01/day=02/hour=15/minute=04/logs_15_04_05.json"}}'
+    '{{$t.Format "year=2006/month=01/day=02/hour=15/minute=04/logs_15_04_05.000000000"}}_{{$.LogRecordCount}}.json'
     '{{else}}{{$t.Format "2006/01/02/logs_15_04_05.json"}}{{end}}'
 )
 

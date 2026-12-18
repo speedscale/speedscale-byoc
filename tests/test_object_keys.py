@@ -25,7 +25,7 @@ SERVICE = r"namespace=shop/app=(cart|pay2go)/"
 KEYS = {
     "fluentbit-s3": (rf"byoc/{DATE}logs_[^/]+\.json", rf"byoc/{SERVICE}{DATE}logs_[^/]+\.json\.gz"),
     "gcs": (rf"byoc/{DATE}logs_[^/]+", rf"byoc/{SERVICE}{DATE}logs_[^/]+"),
-    "azureblob": (r"\d{4}/\d\d/\d\d/logs_\d\d_\d\d_\d\d\.json_\d+", rf"byoc/{SERVICE}{DATE}logs_\d\d_\d\d_\d\d\.json_\d+\.gz"),
+    "azureblob": (r"\d{4}/\d\d/\d\d/logs_\d\d_\d\d_\d\d\.json_\d+", rf"byoc/{SERVICE}{DATE}logs_\d\d_\d\d_\d\d\.\d{{9}}_\d+\.json_\d+\.gz"),
 }
 
 
@@ -51,17 +51,15 @@ class Recorder(BaseHTTPRequestHandler):
         pass
 
 
-def send(port, prefix_setting):
+def send(port, prefix_setting, observed):
     """Send one request per service, as the Forwarder does with otel_byoc_prefix, or one for both services."""
-    now = str(time.time_ns())
-
     def resource(service):
         attributes = {"cluster": "test", "service.name": service}
         if prefix_setting:
             attributes["speedscale.byoc.prefix"] = f"namespace=shop/app={service}"
         return {
             "resource": {"attributes": [{"key": key, "value": {"stringValue": value}} for key, value in attributes.items()]},
-            "scopeLogs": [{"logRecords": [{"timeUnixNano": now, "observedTimeUnixNano": now, "body": {"stringValue": service}}]}],
+            "scopeLogs": [{"logRecords": [{"timeUnixNano": str(observed), "observedTimeUnixNano": str(observed), "body": {"stringValue": service}}]}],
         }
 
     services = ["cart", "pay2go"]
@@ -82,7 +80,8 @@ def send(port, prefix_setting):
                 time.sleep(0.2)
 
 
-def object_keys(chart, layout, prefix_setting):
+def object_keys(chart, layout, prefix_setting, batches=1):
+    """Write batches of each service, 1 ms apart from the start of a second, and return the keys of all uploads."""
     server = ThreadingHTTPServer(("0.0.0.0", 0), Recorder)
     Recorder.keys = []
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -93,7 +92,7 @@ def object_keys(chart, layout, prefix_setting):
         "azureblob": ["azure.container=bucket"],
     }[chart]
     if layout:
-        settings += ["byServiceLayout.enabled=true", "byServiceLayout.timeout=1s"]
+        settings += ["byServiceLayout.enabled=true", "byServiceLayout.timeout=1s", "byServiceLayout.sendBatchSize=1"]
     environment = {
         "fluentbit-s3": ["AWS_ACCESS_KEY_ID=validation", "AWS_SECRET_ACCESS_KEY=validation"],
         "gcs": [f"STORAGE_EMULATOR_HOST={store}"],
@@ -120,7 +119,9 @@ def object_keys(chart, layout, prefix_setting):
         ).strip()
         try:
             port = subprocess.check_output(["docker", "port", container, "4318/tcp"], text=True).split(":")[-1].strip()
-            send(port, prefix_setting)
+            second = time.time_ns() // 10**9 * 10**9
+            for batch in range(batches):
+                send(port, prefix_setting, second + batch * 10**6)
             # A graceful stop flushes the batch and the queue.
             time.sleep(3)
             subprocess.run(["docker", "stop", "-t", "20", container], check=True, capture_output=True)
@@ -130,7 +131,7 @@ def object_keys(chart, layout, prefix_setting):
             subprocess.run(["docker", "rm", "-f", container], check=True, capture_output=True)
             server.shutdown()
             server.server_close()
-    return sorted(set(Recorder.keys))
+    return sorted(Recorder.keys)
 
 
 for chart, (plain, by_service) in KEYS.items():
@@ -145,4 +146,11 @@ for chart, (plain, by_service) in KEYS.items():
             else:
                 # The layout compresses objects, which adds an extension on S3 and Azure.
                 assert all(re.fullmatch(plain + (r"(\.gz)?" if layout else ""), key) for key in keys)
+
+# Two batches of one service in the same second must not depend on the exporter's random suffix for a unique name.
+keys = object_keys("azureblob", True, True, batches=20)
+names = {re.sub(r"_\d+\.gz$", "", key) for key in keys if "app=cart" in key}
+assert len(names) == 20, f"20 batches gave {len(names)} names: {names}"
+assert len({re.search(r"logs_(\d\d_\d\d_\d\d)", name)[1] for name in names}) == 1, "the batches must share one second"
+print("azureblob: 20 batches of one service in one second have 20 names without the random suffix")
 print("validated object keys on 3 object-store charts")

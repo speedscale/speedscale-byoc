@@ -195,7 +195,7 @@ az storage blob download \
 
 **`EXPORTERS` is null or missing `byoc_azure`**
 
-Values weren't applied. Ensure you passed `forwarder.exporters.byoc_azure.*` on `helm upgrade`, then restart: `kubectl -n speedscale rollout restart deploy/speedscale-forwarder`.
+Values weren't applied. Ensure you passed `forwarder.exporters.byoc_azure.*` on `helm upgrade`, then restart the operator: `kubectl -n speedscale rollout restart deploy/speedscale-operator`. The operator gives the Forwarder its exporters only when the operator starts, so a Forwarder restart alone changes nothing.
 
 **OTel Collector not receiving records**
 
@@ -303,6 +303,8 @@ Before you enable it:
 - **Check the outage buffer.** `delivery.queueSize` counts objects, and this layout writes at least one object per active service every 30 seconds. With the default 1,000 the queue covers about 5 minutes of a storage outage for 100 services and 30 seconds for 1,000. Raise it for more services.
 
 Object times are UTC and objects are gzip-compressed. A record with no namespace or service uses the name `undefined`. Characters other than letters, digits, `-`, `_`, `.` and `~` are URL-escaped in the key. Existing blobs are not moved: they stay at the container root, outside `byoc/`. The time in the blob name is when the Forwarder sent the first record in the blob, up to `byServiceLayout.timeout` before the write.
+
+Blob names in this layout hold the time to the nanosecond and the number of records, for example `logs_15_04_05.123456789_250.json_42.gz`, so two batches do not overwrite each other. The date layout, which you get when either setting is off, keeps the exporter's name: the time to the second and a random number below 10,000. There, two blobs written in the same second can get the same name, and the later one silently replaces the earlier one.
 
 Keep the pinned collector image. The blob name template is made for OpenTelemetry Collector Contrib `0.160.0`.
 
