@@ -58,6 +58,10 @@ jobs:
         run: |
           python3 tests/test_iceberg_chart.py
 
+      - name: Validate by-service layout
+        run: |
+          python3 tests/test_by_service_layout.py
+
       - name: Validate collector configurations
         run: |
           python3 tests/validate_collectors.py

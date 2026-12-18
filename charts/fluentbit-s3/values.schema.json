@@ -102,6 +102,15 @@
         }
       }
     },
+    "byServiceLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean", "description": "Write one service per object under namespace=<ns>/app=<service>/"},
+        "sendBatchSize": {"type": "integer", "minimum": 1},
+        "metadataCardinalityLimit": {"type": "integer", "minimum": 1}
+      }
+    },
     "networkPolicy": {
       "type": "object",
       "additionalProperties": false,

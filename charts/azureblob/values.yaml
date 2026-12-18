@@ -50,3 +50,13 @@ networkPolicy:
   enabled: true
   allowedNamespaces:
     - speedscale
+
+byServiceLayout:
+  # Write one service per object under namespace=<ns>/app=<service>/ so a
+  # bucket listing shows the services. Needs a Forwarder that sends one export
+  # per service; see the README before enabling.
+  enabled: false
+  # Records of one service that trigger a write before the 30-second timeout.
+  sendBatchSize: 10000
+  # Most namespace and service pairs the collector accepts until it restarts.
+  metadataCardinalityLimit: 10000

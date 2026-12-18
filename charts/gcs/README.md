@@ -94,6 +94,35 @@ proxymock import gcs --bucket my-private-traffic --prefix byoc/ --from now-1h
 
 Local imports use Application Default Credentials. Authenticate only the account allowed to read the bucket. A collector writer identity does not grant local read access.
 
+## One service per object
+
+By default an object holds records of several services, so a reader must download objects to learn which services had traffic. Set `byServiceLayout.enabled` to write one service per object and name the service in the object key:
+
+```yaml
+byServiceLayout:
+  enabled: true
+```
+
+```text
+<gcs.prefix>/namespace=<namespace>/app=<service>/year=YYYY/month=MM/day=DD/hour=HH/minute=mm/logs_*.gz
+```
+
+A bucket listing then shows every namespace and service, and when each had traffic, with no downloads.
+
+Before you enable it:
+
+- **Upgrade the Forwarder first.** This layout needs Speedscale Forwarder `FORWARDER_VERSION_TBD` or later, which sends one export per service. With an older Forwarder, records are not separated and the keys have no valid service name.
+- **Check your reader.** Use a proxymock release that reads the `namespace=/app=` layout without a workload list.
+- **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to 30 seconds before it writes them. A collector crash can lose the records in that window.
+
+Object times are UTC and objects are gzip-compressed. A record with no namespace or service uses the name `undefined`. Characters other than letters, digits, `-`, `_`, `.` and `~` are URL-escaped in the key. Existing objects are not moved.
+
+| Key | Default | Description |
+|---|---|---|
+| `byServiceLayout.enabled` | `false` | Write one service per object under `namespace=<namespace>/app=<service>/` |
+| `byServiceLayout.sendBatchSize` | `10000` | Records of one service that trigger a write before the 30-second timeout. A higher value makes fewer objects and uses more collector memory. |
+| `byServiceLayout.metadataCardinalityLimit` | `10000` | Most namespace and service pairs the collector accepts until it restarts. It rejects records of further services. |
+
 ## Dedicated cluster reader
 
 The optional reader uses a separately qualified proxymock image and a separate Google identity with `roles/storage.objectViewer`.

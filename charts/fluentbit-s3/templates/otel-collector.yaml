@@ -1,3 +1,5 @@
+{{- /* helm upgrade --reuse-values leaves out values that the installed chart did not have. */}}
+{{- $byService := (.Values.byServiceLayout).enabled | default false -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -7,6 +9,9 @@ data:
   otel.yaml: |
     {{- $layoutEnabled := and .Values.layout.enabled .Values.layout.workloads }}
     {{- $s3Prefix := .Values.s3.prefix | default "byoc" }}
+    {{- if and $byService .Values.layout.enabled }}
+    {{- fail "byServiceLayout.enabled and layout.enabled are two ways to write the same key layout; enable one" }}
+    {{- end }}
     receivers:
       otlp:
         # Both gRPC (4317) and HTTP (4318) — forwarder's byoc_s3 exporter
@@ -14,15 +19,29 @@ data:
         protocols:
           grpc:
             endpoint: 0.0.0.0:4317
+            {{- if $byService }}
+            include_metadata: true
+            {{- end }}
           http:
             endpoint: 0.0.0.0:4318
+            {{- if $byService }}
+            include_metadata: true
+            {{- end }}
 
     processors:
       memory_limiter:
         check_interval: 1s
         limit_mib: 400
         spike_limit_mib: 80
+      {{- if $byService }}
+      batch:
+        metadata_keys: [x-speedscale-byoc-prefix]
+        metadata_cardinality_limit: {{ .Values.byServiceLayout.metadataCardinalityLimit | default 10000 }}
+        send_batch_size: {{ .Values.byServiceLayout.sendBatchSize | default 10000 }}
+        timeout: 30s
+      {{- else }}
       batch: {}
+      {{- end }}
       {{- if $layoutEnabled }}
       filter/byoc_unmatched:
         error_mode: ignore
@@ -45,10 +64,20 @@ data:
       # exporter. Auth: static credentials (AWS_ACCESS_KEY_ID /
       # AWS_SECRET_ACCESS_KEY env vars) or IRSA (EKS only — no env vars needed).
       awss3:
+        {{- if $byService }}
+        resource_attrs_to_s3:
+          s3_prefix: speedscale.byoc.prefix
+        {{- end }}
         s3uploader:
           region: {{ .Values.s3.region }}
           s3_bucket: {{ .Values.s3.bucket }}
+          {{- if $byService }}
+          s3_base_prefix: {{ $s3Prefix }}
+          s3_partition_timezone: UTC
+          compression: gzip
+          {{- else }}
           s3_prefix: {{ $s3Prefix }}
+          {{- end }}
           {{- if .Values.s3.endpoint }}
           endpoint: {{ .Values.s3.endpoint }}
           s3_force_path_style: {{ .Values.s3.forcePathStyle | default false }}
@@ -125,7 +154,7 @@ spec:
       labels:
         app: otel-collector
       annotations:
-        checksum/config: {{ toYaml .Values | sha256sum }}
+        checksum/config: {{ toYaml (ternary .Values (omit .Values "byServiceLayout") $byService) | sha256sum }}
     spec:
       automountServiceAccountToken: {{ .Values.irsa.enabled }}
       securityContext:
