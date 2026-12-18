@@ -260,12 +260,7 @@ Credentials come from the standard AWS environment chain, so an `AWS_PROFILE` or
 
 ## One service per object
 
-By default an object holds records of several services, so a reader must download objects to learn which services had traffic. Set `byServiceLayout.enabled` to write one service per object and name the service in the object key:
-
-```yaml
-byServiceLayout:
-  enabled: true
-```
+By default an object holds records of several services, so a reader must download objects to learn which services had traffic. Two settings together write one service per object and name the service in the object key:
 
 ```text
 <s3.prefix>/namespace=<namespace>/app=<service>/year=YYYY/month=MM/day=DD/hour=HH/minute=mm/logs_*.json.gz
@@ -273,9 +268,54 @@ byServiceLayout:
 
 A bucket listing then shows every namespace and service, and when each had traffic, with no downloads.
 
+**Step 1: turn on one export per service in the Forwarder.** Set `otel_byoc_prefix` on this collector's exporter, in the values of the `speedscale-operator` chart. It needs Forwarder `FORWARDER_VERSION_TBD` or later.
+
+```yaml
+forwarder:
+  exporters:
+    byoc_s3:
+      otel_endpoint: http://otel-collector.byoc-s3.svc.cluster.local:4317
+      filter_rule: standard
+      dlp_config_id: standard
+      otel_byoc_prefix: true
+```
+
+The operator gives the Forwarder its exporters only when the operator starts. Restart the operator after the change, unless the same upgrade also changes the operator version:
+
+```bash
+kubectl -n speedscale rollout restart deploy/speedscale-operator
+```
+
+Then check that the output of this command has `"otel_byoc_prefix": true`:
+
+```bash
+kubectl -n speedscale get cm speedscale-forwarder -o jsonpath='{.data.EXPORTERS}' | jq .byoc_s3
+```
+
+A namespaced install uses `namespaced.forwarder.exporters` and needs no restart command.
+
+**Step 2: turn on the layout in this chart.**
+
+```yaml
+byServiceLayout:
+  enabled: true
+```
+
+With Argo CD, step 1 is a change to the values of the `speedscale-operator` Application, and step 2 is a change to the values of this chart's Application. If you mirror images, mirror the Speedscale images of the new version first. To do step 1 in one sync, change the chart version and `otel_byoc_prefix` together; the new version restarts the operator.
+
+If only one of the two is on, no traffic is lost and the old key shape is written:
+
+| Forwarder `otel_byoc_prefix` | `byServiceLayout.enabled` | Object keys | Services in one object |
+|---|---|---|---|
+| on | on | `namespace=<namespace>/app=<service>/` layout | one |
+| off, or an older Forwarder | on | `<s3.prefix>/year=YYYY/...`, with `.gz` added | several |
+| on | off | `<s3.prefix>/year=YYYY/...` | several |
+| off | off | `<s3.prefix>/year=YYYY/...` | several |
+
+Set `otel_byoc_prefix` only on exporters that send to a bucket collector. On the Grafana exporter, a service name that exists in two namespaces gives two metric series with the same labels, so Prometheus shows wrong call rates and durations.
+
 Before you enable it:
 
-- **Upgrade the Forwarder first.** This layout needs Speedscale Forwarder `FORWARDER_VERSION_TBD` or later, which sends one export per service. With an older Forwarder nothing is lost, but the layout does not work. Objects go to `<s3.prefix>/year=YYYY/...`, the key shape without this option, and each object mixes services.
 - **Check your reader.** Use proxymock `PROXYMOCK_VERSION_TBD` or later, which reads the `namespace=/app=` layout without a workload list.
 - **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to `byServiceLayout.timeout` before it writes them. A collector crash can lose the records in that window.
 - **Size the collector memory.** Set `resources.limits.memory` to at least 6 x records per second x average record size x `byServiceLayout.timeout` in seconds. For 1,000 records per second of 3.5 KB and 30 seconds that is 630 MB, so use `1Gi`. The default `512Mi` holds about 3 MB of records per second; above that it can drop traffic that fits with this option off. A shorter timeout needs less memory and makes more objects. When memory is short the collector refuses data: the Forwarder retries, its queue of 256 records fills, and it drops new records and counts them as `queue_full`.

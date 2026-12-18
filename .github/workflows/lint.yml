@@ -61,6 +61,7 @@ jobs:
       - name: Validate by-service layout
         run: |
           python3 tests/test_by_service_layout.py
+          python3 tests/test_object_keys.py
 
       - name: Validate collector configurations
         run: |

@@ -2,7 +2,7 @@
 
 ## [1.2.0] - 2026-12-18
 
-- Add `byServiceLayout.enabled`, off by default, to write one service per object under `namespace=<namespace>/app=<service>/`. It needs Forwarder `FORWARDER_VERSION_TBD` or later.
+- Add `byServiceLayout.enabled`, off by default, to write one service per object under `namespace=<namespace>/app=<service>/`. It needs Forwarder `FORWARDER_VERSION_TBD` or later with `otel_byoc_prefix: true` on the exporter for this collector.
 
 ## [1.1.1] - 2026-10-12
 

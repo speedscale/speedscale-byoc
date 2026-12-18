@@ -56,8 +56,8 @@ layout:
 
 byServiceLayout:
   # Write one service per object under namespace=<ns>/app=<service>/ so a
-  # bucket listing shows the services. Needs a Forwarder that sends one export
-  # per service; see the README before enabling.
+  # bucket listing shows the services. Also needs otel_byoc_prefix: true on the
+  # Forwarder exporter for this collector; see the README before enabling.
   enabled: false
   # Longest time the collector holds a service's records before it writes them.
   # It sets how much memory the collector needs; see the README.
