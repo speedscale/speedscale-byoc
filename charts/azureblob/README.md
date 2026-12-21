@@ -311,7 +311,7 @@ Keep the pinned collector image. The blob name template is made for OpenTelemetr
 | Key | Default | Description |
 |---|---|---|
 | `byServiceLayout.enabled` | `false` | Write one service per object under `namespace=<namespace>/app=<service>/` |
-| `byServiceLayout.timeout` | `30s` | Longest time the collector holds a service's records before it writes them |
+| `byServiceLayout.timeout` | `30s` | Longest time the collector holds a service's records before it writes them. At most 60 seconds (`60s`, `1m` or `60000ms`): proxymock allows 1 minute between the time of a record and the time in its object key, so a longer value would hide records at the edge of a time range. |
 | `byServiceLayout.sendBatchSize` | `1000` | Records of one service that trigger a write before the timeout. A higher value makes fewer objects and uses more collector memory. |
 | `byServiceLayout.metadataCardinalityLimit` | `10000` | Most namespace and service pairs the collector accepts until it restarts. It rejects records of further services. |
 

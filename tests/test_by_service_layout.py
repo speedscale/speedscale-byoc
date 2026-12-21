@@ -41,6 +41,11 @@ for chart in ("fluentbit-s3", "gcs", "azureblob"):
     assert batch["metadata_keys"] == ["x-speedscale-byoc-prefix"]
     assert batch["timeout"] == "30s"
     assert collector(chart, "byServiceLayout.enabled=true", "byServiceLayout.timeout=10s")["processors"]["batch"]["timeout"] == "10s"
+    # proxymock widens a time range by 1 minute to find late objects.
+    for timeout in ("60s", "1m", "60000ms", "500ms"):
+        assert template(chart, "byServiceLayout.enabled=true", f"byServiceLayout.timeout={timeout}").returncode == 0, f"{chart}: {timeout}"
+    for timeout in ("61s", "2m", "5m", "60001ms", "1h"):
+        assert template(chart, "byServiceLayout.enabled=true", f"byServiceLayout.timeout={timeout}").returncode != 0, f"{chart}: {timeout}"
     limiter = config["processors"]["memory_limiter"]
     assert limiter["limit_percentage"] == 75 and "limit_mib" not in limiter, f"{chart}: the limiter must follow the pod memory"
     assert batch["metadata_cardinality_limit"] > 1000

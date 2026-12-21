@@ -60,7 +60,7 @@ byServiceLayout:
   # Forwarder exporter for this collector; see the README before enabling.
   enabled: false
   # Longest time the collector holds a service's records before it writes them.
-  # It sets how much memory the collector needs; see the README.
+  # It sets how much memory the collector needs; see the README. At most 60s.
   timeout: 30s
   # Records of one service that trigger a write before the timeout.
   sendBatchSize: 1000
