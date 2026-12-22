@@ -249,7 +249,7 @@ byoc/namespace=<namespace>/app=<service>/year=YYYY/month=MM/day=DD/hour=HH/minut
 
 A bucket listing then shows every namespace and service, and when each had traffic, with no downloads.
 
-**Step 1: turn on one export per service in the Forwarder.** Set `otel_byoc_prefix` on this collector's exporter, in the values of the `speedscale-operator` chart. It needs Forwarder `FORWARDER_VERSION_TBD` or later.
+**Step 1: turn on one export per service in the Forwarder.** Set `otel_byoc_prefix` on this collector's exporter, in the values of the `speedscale-operator` chart. It needs Forwarder `v2.5.1677` or later.
 
 ```yaml
 forwarder:
@@ -297,7 +297,7 @@ Set `otel_byoc_prefix` only on exporters that send to a bucket collector. On the
 
 Before you enable it:
 
-- **Check your reader.** Use proxymock `PROXYMOCK_VERSION_TBD` or later, which reads the `namespace=/app=` layout without a workload list.
+- **Check your reader.** Use proxymock `v2.5.1677` or later, which reads the `namespace=/app=` layout without a workload list.
 - **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to `byServiceLayout.timeout` before it writes them. A collector crash can lose the records in that window.
 - **Size the collector memory.** Set `resources.limits.memory` to at least 6 x records per second x average record size x `byServiceLayout.timeout` in seconds. For 1,000 records per second of 3.5 KB and 30 seconds that is 630 MB, so use `1Gi`. The default `512Mi` holds about 3 MB of records per second; above that it can drop traffic that fits with this option off. A shorter timeout needs less memory and makes more objects. When memory is short the collector refuses data: the Forwarder retries, its queue of 256 records fills, and it drops new records and counts them as `queue_full`.
 - **Check the outage buffer.** `delivery.queueSize` counts objects, and this layout writes at least one object per active service every 30 seconds. With the default 1,000 the queue covers about 5 minutes of a storage outage for 100 services and 30 seconds for 1,000. Raise it for more services.
