@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.3.0] - 2026-12-18
+
+- Add `byServiceLayout.enabled`, off by default, to write one service per object under `namespace=<namespace>/app=<service>/`. It needs Forwarder `v2.5.1677` or later with `otel_byoc_prefix: true` on the exporter for this collector.
+
 ## [2.2.2] - 2026-09-30
 
 - Grant the non-root collector access to its persistent queue volume.

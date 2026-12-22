@@ -94,6 +94,78 @@ proxymock import gcs --bucket my-private-traffic --prefix byoc/ --from now-1h
 
 Local imports use Application Default Credentials. Authenticate only the account allowed to read the bucket. A collector writer identity does not grant local read access.
 
+## One service per object
+
+By default an object holds records of several services, so a reader must download objects to learn which services had traffic. Two settings together write one service per object and name the service in the object key:
+
+```text
+<gcs.prefix>/namespace=<namespace>/app=<service>/year=YYYY/month=MM/day=DD/hour=HH/minute=mm/logs_*.gz
+```
+
+A bucket listing then shows every namespace and service, and when each had traffic, with no downloads.
+
+**Step 1: turn on one export per service in the Forwarder.** Set `otel_byoc_prefix` on this collector's exporter, in the values of the `speedscale-operator` chart. It needs Forwarder `v2.5.1677` or later.
+
+```yaml
+forwarder:
+  exporters:
+    byoc_gcs:
+      otel_endpoint: http://byoc-gcs-gcs.byoc-gcs.svc.cluster.local:4317
+      filter_rule: standard
+      dlp_config_id: standard
+      otel_byoc_prefix: true
+```
+
+The operator gives the Forwarder its exporters only when the operator starts. Restart the operator after the change, unless the same upgrade also changes the operator version:
+
+```bash
+kubectl -n speedscale rollout restart deploy/speedscale-operator
+```
+
+Then check that the output of this command has `"otel_byoc_prefix": true`:
+
+```bash
+kubectl -n speedscale get cm speedscale-forwarder -o jsonpath='{.data.EXPORTERS}' | jq .byoc_gcs
+```
+
+A namespaced install uses `namespaced.forwarder.exporters` and needs no restart command.
+
+**Step 2: turn on the layout in this chart.**
+
+```yaml
+byServiceLayout:
+  enabled: true
+```
+
+With Argo CD, step 1 is a change to the values of the `speedscale-operator` Application, and step 2 is a change to the values of this chart's Application. If you mirror images, mirror the Speedscale images of the new version first. To do step 1 in one sync, change the chart version and `otel_byoc_prefix` together; the new version restarts the operator.
+
+If only one of the two is on, no traffic is lost and the old key shape is written:
+
+| Forwarder `otel_byoc_prefix` | `byServiceLayout.enabled` | Object keys | Services in one object |
+|---|---|---|---|
+| on | on | `namespace=<namespace>/app=<service>/` layout | one |
+| off, or an older Forwarder | on | `<gcs.prefix>/year=YYYY/...` | several |
+| on | off | `<gcs.prefix>/year=YYYY/...` | several |
+| off | off | `<gcs.prefix>/year=YYYY/...` | several |
+
+Set `otel_byoc_prefix` only on exporters that send to a bucket collector. On the Grafana exporter, a service name that exists in two namespaces gives two metric series with the same labels, so Prometheus shows wrong call rates and durations.
+
+Before you enable it:
+
+- **Check your reader.** Use proxymock `v2.5.1677` or later, which reads the `namespace=/app=` layout without a workload list.
+- **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to `byServiceLayout.timeout` before it writes them. A collector crash can lose the records in that window.
+- **Size the collector memory.** Set `resources.limits.memory` to at least 6 x records per second x average record size x `byServiceLayout.timeout` in seconds. For 1,000 records per second of 3.5 KB and 30 seconds that is 630 MB, so use `1Gi`. The default `512Mi` holds about 3 MB of records per second; above that it can drop traffic that fits with this option off. A shorter timeout needs less memory and makes more objects. When memory is short the collector refuses data: the Forwarder retries, its queue of 256 records fills, and it drops new records and counts them as `queue_full`.
+- **Check the outage buffer.** `delivery.queueSize` counts objects, and this layout writes at least one object per active service every 30 seconds. With the default 1,000 the queue covers about 5 minutes of a storage outage for 100 services and 30 seconds for 1,000. Raise it for more services.
+
+Object times are UTC and objects are gzip-compressed. A record with no namespace or service uses the name `undefined`. Characters other than letters, digits, `-`, `_`, `.` and `~` are URL-escaped in the key. Existing objects are not moved.
+
+| Key | Default | Description |
+|---|---|---|
+| `byServiceLayout.enabled` | `false` | Write one service per object under `namespace=<namespace>/app=<service>/` |
+| `byServiceLayout.timeout` | `30s` | Longest time the collector holds a service's records before it writes them. At most 60 seconds (`60s`, `1m` or `60000ms`): proxymock allows 1 minute between the time of a record and the time in its object key, so a longer value would hide records at the edge of a time range. |
+| `byServiceLayout.sendBatchSize` | `1000` | Records of one service that trigger a write before the timeout. A higher value makes fewer objects and uses more collector memory. |
+| `byServiceLayout.metadataCardinalityLimit` | `10000` | Most namespace and service pairs the collector accepts until it restarts. It rejects records of further services. |
+
 ## Dedicated cluster reader
 
 The optional reader uses a separately qualified proxymock image and a separate Google identity with `roles/storage.objectViewer`.
