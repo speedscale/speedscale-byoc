@@ -6,6 +6,40 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: 0.160.0
+    created: "2026-12-22T21:01:18.35584859Z"
+    description: 'Speedscale BYOC → OTel Collector → Azure Blob Storage. The collector''s
+      azureblob exporter writes OTLP-JSON blobs to your container; no in-cluster storage.
+      Pairs with the Speedscale Operator chart (installed separately into the `speedscale`
+      namespace); this chart installs only the in-cluster pipeline that receives RRPairs
+      from the Forwarder''s byoc_azure exporter and ships them to long-term object
+      storage. '
+    digest: 4b990038a648e48a37c66aceb909496799781f4741a170d587c32b9c4a2cda8e
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - azure
+    - azure-blob-storage
+    - opentelemetry
+    - azureblob
+    - archive
+    - data-lake
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: azureblob
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/azureblob
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/azureblob-1.2.0/azureblob-1.2.0.tgz
+    version: 1.2.0
+  - annotations:
+      artifacthub.io/category: infrastructure
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 0.160.0
     created: "2026-10-12T11:56:46.112730665Z"
     description: 'Speedscale BYOC → OTel Collector → Azure Blob Storage. The collector''s
       azureblob exporter writes OTLP-JSON blobs to your container; no in-cluster storage.
@@ -455,6 +489,40 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: 2.1.0
+    created: "2026-12-22T21:01:18.599453176Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Amazon
+      S3. The chart name/path are legacy compatibility names from the prior Fluent
+      Bit implementation. The collector''s native awss3 exporter writes OTLP-JSON
+      objects directly to S3. Supports both static IAM credentials (Secret) and EKS
+      IRSA (no credentials in cluster). No Fluent Bit required. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace). '
+    digest: 94d573b4481e242512244796f0af51a8f7ec363283d44fb88850c5ee78b722f6
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - s3
+    - aws
+    - opentelemetry
+    - awss3
+    - archive
+    - data-lake
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: fluentbit-s3
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/fluentbit-s3
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/fluentbit-s3-2.3.0/fluentbit-s3-2.3.0.tgz
+    version: 2.3.0
+  - annotations:
+      artifacthub.io/category: infrastructure
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.1.0
     created: "2026-09-30T17:48:14.386039733Z"
     description: 'Speedscale BYOC reference architecture — OTel Collector → Amazon
       S3. The chart name/path are legacy compatibility names from the prior Fluent
@@ -648,6 +716,16 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/fluentbit-s3-1.0.0/fluentbit-s3-1.0.0.tgz
     version: 1.0.0
   gcs:
+  - apiVersion: v2
+    appVersion: 0.160.0
+    created: "2026-12-22T21:01:18.790429459Z"
+    description: Native Google Cloud Storage traffic archive.
+    digest: d51492c2576d6102867e15a6f5cce2739c77ffcdd29a94381e84803e2f1410c7
+    name: gcs
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/gcs-1.4.0/gcs-1.4.0.tgz
+    version: 1.4.0
   - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-09-22T22:54:34.543905199Z"
@@ -1016,4 +1094,4 @@ entries:
     urls:
     - https://github.com/speedscale/speedscale-byoc/releases/download/splunk-1.0.0/splunk-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-19T21:25:28.725372654Z"
+generated: "2026-12-22T21:01:18.790535838Z"
