@@ -226,12 +226,15 @@ The current chart does not expose byte-size flush controls. The Collector path p
 
 ## Upgrade
 
+Give the upgrade the values that you set at install. Helm keeps them with the release:
+
 ```bash
 helm repo update speedscale-byoc
-helm upgrade byoc-s3 speedscale-byoc/fluentbit-s3 -n byoc-s3 --reuse-values \
-  --set s3.bucket=my-rrpair-archive \
-  --set s3.region=us-east-1
+helm get values byoc-s3 -n byoc-s3 -o yaml > values.yaml
+helm upgrade byoc-s3 speedscale-byoc/fluentbit-s3 -n byoc-s3 -f values.yaml
 ```
+
+Do not use `--reuse-values`. It keeps every value of the installed chart version, so the release keeps old defaults such as the collector image, and values that later chart versions added are missing. An upgrade from chart version `2.1.0` or earlier then fails the schema check.
 
 Objects already in S3 are unaffected. Check the [CHANGELOG](CHANGELOG.md) for breaking changes.
 
@@ -319,7 +322,7 @@ Before you enable it:
 - **Check your reader.** Use proxymock `v2.5.1677` or later, which reads the `namespace=/app=` layout without a workload list.
 - **New traffic can take up to 30 seconds to appear.** The collector holds each service's records in memory for up to `byServiceLayout.timeout` before it writes them. A collector crash can lose the records in that window.
 - **Size the collector memory.** Set `resources.limits.memory` to at least 6 x records per second x average record size x `byServiceLayout.timeout` in seconds. For 1,000 records per second of 3.5 KB and 30 seconds that is 630 MB, so use `1Gi`. The default `512Mi` holds about 3 MB of records per second; above that it can drop traffic that fits with this option off. A shorter timeout needs less memory and makes more objects. When memory is short the collector refuses data: the Forwarder retries, its queue of 256 records fills, and it drops new records and counts them as `queue_full`.
-- **Remove the old layout manifest.** If you used `layout.enabled` before, delete it, or proxymock lists only the workloads in it: `aws s3 rm s3://<s3.bucket>/_speedscale/byoc-layout.json`.
+- **The old layout manifest can stay.** If you used `layout.enabled` before, the bucket still has `_speedscale/byoc-layout.json`. proxymock `v2.5.1677` or later reads only the base prefix from it and lists every service in the bucket.
 - **Update Athena and Glue.** Keys move under `namespace=`, so tables and partitions located at `byoc/year=...` get no new data.
 - **Check the outage buffer.** `delivery.queueSize` counts objects, and this layout writes at least one object per active service every 30 seconds. With the default 1,000 the queue covers about 5 minutes of a storage outage for 100 services and 30 seconds for 1,000. Raise it for more services.
 

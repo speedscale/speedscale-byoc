@@ -212,12 +212,15 @@ Check Fluent Bit logs for upload errors. If logs show successful uploads but obj
 
 ## Upgrade
 
+Give the upgrade the values that you set at install. Helm keeps them with the release:
+
 ```bash
 helm repo update speedscale-byoc
-helm upgrade byoc-fluentbit speedscale-byoc/fluentbit -n byoc-fluentbit --reuse-values \
-  --set gcs.bucket=my-rrpair-archive \
-  --set gcs.region=us-central1
+helm get values byoc-fluentbit -n byoc-fluentbit -o yaml > values.yaml
+helm upgrade byoc-fluentbit speedscale-byoc/fluentbit -n byoc-fluentbit -f values.yaml
 ```
+
+Do not use `--reuse-values`. It keeps every value of the installed chart version, so the release keeps old defaults such as the collector image, and values that later chart versions added are missing. An upgrade from chart version `1.0.0` or earlier then fails the schema check.
 
 Objects already in GCS are unaffected by chart upgrades. Check the [CHANGELOG](CHANGELOG.md) for breaking changes to the Fluent Bit config before upgrading.
 

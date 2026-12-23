@@ -230,12 +230,15 @@ the connection string's `AccountName` matches `azure.url`.
 
 ## Upgrade
 
+Give the upgrade the values that you set at install. Helm keeps them with the release:
+
 ```bash
 helm repo update speedscale-byoc
-helm upgrade byoc-azureblob speedscale-byoc/azureblob -n byoc-azureblob --reuse-values \
-  --set azure.url=https://mystorageacct.blob.core.windows.net/ \
-  --set azure.container=byoc
+helm get values byoc-azureblob -n byoc-azureblob -o yaml > values.yaml
+helm upgrade byoc-azureblob speedscale-byoc/azureblob -n byoc-azureblob -f values.yaml
 ```
+
+Do not use `--reuse-values`. It keeps every value of the installed chart version, so the release keeps old defaults such as the collector image, and values that later chart versions added are missing. An upgrade from chart version `1.0.0` then fails the schema check.
 
 Blobs already in Azure Blob Storage are unaffected by chart upgrades. Check the [CHANGELOG](CHANGELOG.md) for breaking changes and keep the collector image pinned by the chart.
 
