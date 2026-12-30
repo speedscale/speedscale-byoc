@@ -1,0 +1,4 @@
+repositoryID: 332576f6-8205-4804-8d71-49698f5b4709
+ignore:
+  - name: fluentbit-gcs
+  - name: gcs-datadog
