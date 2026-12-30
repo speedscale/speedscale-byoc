@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1] - 2026-12-30
+
+- Use a valid Artifact Hub category (`storage`) so the chart is listed.
+
 ## [1.2.0] - 2026-12-18
 
 - Add `byServiceLayout.enabled`, off by default, to write one service per object under `namespace=<namespace>/app=<service>/`. It needs Forwarder `v2.5.1677` or later with `otel_byoc_prefix: true` on the exporter for this collector.

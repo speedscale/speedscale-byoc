@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.1] - 2026-12-30
+
+- Use a valid Artifact Hub category (`monitoring-logging`) so the chart is listed.
+
 ## [2.0.0] - 2026-09-17
 
 - Upgrade to Loki 3.5 with TSDB v13 and native OTLP ingestion.

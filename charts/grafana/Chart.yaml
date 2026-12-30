@@ -7,7 +7,7 @@ description: |
   installs only the backend that receives RRPair logs from the Forwarder's
   byoc_grafana exporter.
 type: application
-version: 2.0.0
+version: 2.0.1
 appVersion: "2.0.0"
 keywords:
   - speedscale
@@ -21,7 +21,7 @@ maintainers:
     email: support@speedscale.com
     url: https://speedscale.com
 annotations:
-  artifacthub.io/category: infrastructure
+  artifacthub.io/category: monitoring-logging
   artifacthub.io/license: Apache-2.0
 sources:
   - https://github.com/speedscale/speedscale-byoc/tree/main/charts/grafana
