@@ -2,6 +2,40 @@ apiVersion: v1
 entries:
   azureblob:
   - annotations:
+      artifacthub.io/category: storage
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 0.160.0
+    created: "2026-12-30T23:23:11.268630805Z"
+    description: 'Speedscale BYOC → OTel Collector → Azure Blob Storage. The collector''s
+      azureblob exporter writes OTLP-JSON blobs to your container; no in-cluster storage.
+      Pairs with the Speedscale Operator chart (installed separately into the `speedscale`
+      namespace); this chart installs only the in-cluster pipeline that receives RRPairs
+      from the Forwarder''s byoc_azure exporter and ships them to long-term object
+      storage. '
+    digest: bb0a849f475d370b8de37f61c34d5dd0b278bd6d7311a4404eedc865443d9dab
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - azure
+    - azure-blob-storage
+    - opentelemetry
+    - azureblob
+    - archive
+    - data-lake
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: azureblob
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/azureblob
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/azureblob-1.2.1/azureblob-1.2.1.tgz
+    version: 1.2.1
+  - annotations:
       artifacthub.io/category: infrastructure
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
@@ -297,6 +331,36 @@ entries:
     version: 1.0.0
   elasticsearch:
   - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-30T23:23:11.511300694Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Elasticsearch
+      → Kibana. Single-node demo stack sized for minikube. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace); this
+      chart installs only the backend that receives RRPair logs from the Forwarder''s
+      byoc_es exporter. '
+    digest: da5a654e6d034f526e5b8d5513fab60743d4095f47f9d4cdf11771790fba406d
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - elasticsearch
+    - kibana
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: elasticsearch
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/elasticsearch
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/elasticsearch-1.0.2/elasticsearch-1.0.2.tgz
+    version: 1.0.2
+  - annotations:
       artifacthub.io/category: infrastructure
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
@@ -484,6 +548,40 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/fluentbit-gcs-1.0.0/fluentbit-gcs-1.0.0.tgz
     version: 1.0.0
   fluentbit-s3:
+  - annotations:
+      artifacthub.io/category: storage
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.1.0
+    created: "2026-12-30T23:23:11.950796402Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Amazon
+      S3. The chart name/path are legacy compatibility names from the prior Fluent
+      Bit implementation. The collector''s native awss3 exporter writes OTLP-JSON
+      objects directly to S3. Supports both static IAM credentials (Secret) and EKS
+      IRSA (no credentials in cluster). No Fluent Bit required. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace). '
+    digest: 4d37156b96598a26d85c2c53c10bf6bef3fb09042390be72c761446436428391
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - s3
+    - aws
+    - opentelemetry
+    - awss3
+    - archive
+    - data-lake
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: fluentbit-s3
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/fluentbit-s3
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/fluentbit-s3-2.3.1/fluentbit-s3-2.3.1.tgz
+    version: 2.3.1
   - annotations:
       artifacthub.io/category: infrastructure
       artifacthub.io/license: Apache-2.0
@@ -778,6 +876,36 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/gcs-datadog-0.1.0/gcs-datadog-0.1.0.tgz
     version: 0.1.0
   grafana:
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.0.0
+    created: "2026-12-30T23:23:12.156605198Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Loki →
+      Grafana. Single-node demo stack sized for minikube. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace); this
+      chart installs only the backend that receives RRPair logs from the Forwarder''s
+      byoc_grafana exporter. '
+    digest: 1348f7f7bf32ab30a094f1f5c6c2a490ee95f8d9afd83b16c7b9d1cbd29fdd21
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - loki
+    - grafana
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: grafana
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/grafana
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/grafana-2.0.1/grafana-2.0.1.tgz
+    version: 2.0.1
   - annotations:
       artifacthub.io/category: infrastructure
       artifacthub.io/license: Apache-2.0
@@ -1094,4 +1222,4 @@ entries:
     urls:
     - https://github.com/speedscale/speedscale-byoc/releases/download/splunk-1.0.0/splunk-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-22T21:01:18.790535838Z"
+generated: "2026-12-30T23:23:12.156717495Z"
