@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.2] - 2026-12-30
+
+- Use a valid Artifact Hub category (`monitoring-logging`) so the chart is listed.
+
 ## [1.0.1] - 2026-09-17
 
 - Add collector rollout checksums, pod hardening, and restricted OTLP ingress to the local-demo stack.
