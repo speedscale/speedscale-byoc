@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.1.0] - 2026-12-31
+
+- Upgrade the collector to digest-pinned 0.167.0, which clears the critical and high image scan findings in 0.160.0.
+
 ## [2.0.0] - 2026-09-17
 
 - Add logs, traces, and metrics signal selection, custom headers, TLS and mTLS, persistent queues, resource controls, pod hardening, and restricted OTLP ingress.

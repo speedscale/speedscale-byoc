@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.0] - 2026-12-31
+
+- Upgrade the collector to digest-pinned 0.167.0, which clears the critical and high image scan findings in 0.160.0.
+
 ## [2.3.1] - 2026-12-30
 
 - Use a valid Artifact Hub category (`storage`) so the chart is listed.

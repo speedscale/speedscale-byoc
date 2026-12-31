@@ -360,5 +360,5 @@ Athena tables from the actual OTel JSON structure you want to query.
 | `irsa.serviceAccountName` | `byoc-s3` | Name of the ServiceAccount created when IRSA is enabled. |
 | `layout.enabled` | `false` | Enable workload-aware prefixes and publish `_speedscale/byoc-layout.json` |
 | `layout.workloads` | `[]` | Known workloads to partition by `namespace` and `appLabel` |
-| `image.otelCollector` | `otel/opentelemetry-collector-contrib:0.108.0` | OTel Collector image |
+| `image.otelCollector` | `otel/opentelemetry-collector-contrib:0.167.0` | OTel Collector image |
 | `image.awsCli` | `amazon/aws-cli:2.17.52` | AWS CLI image used by the optional layout manifest upload job |

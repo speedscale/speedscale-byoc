@@ -76,7 +76,7 @@ Pick `grafana` or `elasticsearch` when you need an interactive dashboard / live 
 The scenarios coexist in their own namespaces; flip the forwarder's
 `byoc_azure.otel_endpoint` to switch which one receives traffic.
 
-> **Collector image:** this chart pins OpenTelemetry Collector Contrib `0.160.0` by digest in `values.yaml`. The `azure_blob` exporter is included in that image. Keep the pinned image for the supported reference configuration; validate custom image overrides before deployment.
+> **Collector image:** this chart pins OpenTelemetry Collector Contrib `0.167.0` by digest in `values.yaml`. The `azure_blob` exporter is included in that image. Keep the pinned image for the supported reference configuration; validate custom image overrides before deployment.
 
 ## Prerequisites
 
@@ -208,7 +208,7 @@ Always use `http://otel-collector.<namespace>.svc.cluster.local:4317`, not a bar
 
 **Unknown exporter `azureblob` / collector crashloops on startup**
 
-Use the digest-pinned OpenTelemetry Collector Contrib `0.160.0` image from `values.yaml`. A custom collector build or older image can omit the `azure_blob` exporter. The chart's earlier 1.0.0 release used 0.153.0; it is not the current default.
+Use the digest-pinned OpenTelemetry Collector Contrib `0.167.0` image from `values.yaml`. A custom collector build or older image can omit the `azure_blob` exporter. The chart's earlier 1.0.0 release used 0.153.0; it is not the current default.
 
 **Authentication errors**
 
@@ -309,7 +309,7 @@ Object times are UTC and objects are gzip-compressed. A record with no namespace
 
 Blob names in this layout hold the time to the nanosecond and the number of records, for example `logs_15_04_05.123456789_250.json_42.gz`, so two batches do not overwrite each other. The date layout, which you get when either setting is off, keeps the exporter's name: the time to the second and a random number below 10,000. There, two blobs written in the same second can get the same name, and the later one silently replaces the earlier one.
 
-Keep the pinned collector image. The blob name template is made for OpenTelemetry Collector Contrib `0.160.0`.
+Keep the pinned collector image. The blob name template is made for OpenTelemetry Collector Contrib `0.167.0`.
 
 | Key | Default | Description |
 |---|---|---|
@@ -325,4 +325,4 @@ Keep the pinned collector image. The blob name template is made for OpenTelemetr
 | `azure.url` | `https://CHANGEME.blob.core.windows.net/` | Storage account blob URL. `connection_string` overrides this, but it must be set. |
 | `azure.container` | `byoc` | Blob container to write RRPairs into (must exist before installing) |
 | `azure.connectionStringSecret` | `byoc-azureblob` | Name of the K8s Secret with the `connectionString` key |
-| `image.otelCollector` | `otel/opentelemetry-collector-contrib:0.160.0@sha256:799dc6cf12c96192af37b5bdba804da8c10b3bc563b43cb90c3f3c58d9572ad6` | Pinned OTel Collector Contrib image containing the `azure_blob` exporter |
+| `image.otelCollector` | `otel/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0` | Pinned OTel Collector Contrib image containing the `azure_blob` exporter |
