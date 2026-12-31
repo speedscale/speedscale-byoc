@@ -193,6 +193,6 @@ See [`scripts/README.md`](../../scripts/README.md) for all filter flags and work
 | `nodePort.kibana` | `30033` | NodePort for the Kibana UI |
 | `elasticsearch.javaOpts` | `"-Xms512m -Xmx512m"` | JVM heap settings for ES. Increase to `"-Xms1g -Xmx1g"` if OOMKilled. |
 | `logsIndex` | `speedscale-rrpair` | Elasticsearch index name for RRPair documents |
-| `image.elasticsearch` | `docker.elastic.co/elasticsearch/elasticsearch:8.14.3` | Elasticsearch image |
-| `image.kibana` | `docker.elastic.co/kibana/kibana:8.14.3` | Kibana image |
-| `image.otelCollector` | `otel/opentelemetry-collector-contrib:0.108.0` | OTel Collector image |
+| `image.elasticsearch` | `docker.elastic.co/elasticsearch/elasticsearch:8.19.27` | Elasticsearch image |
+| `image.kibana` | `docker.elastic.co/kibana/kibana:8.19.27` | Kibana image |
+| `image.otelCollector` | `otel/opentelemetry-collector-contrib:0.167.0` | OTel Collector image |

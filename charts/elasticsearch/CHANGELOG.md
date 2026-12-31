@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] - 2026-12-31
+
+- Upgrade Elasticsearch and Kibana from 8.14.3 to 8.19.27 and the collector from 0.108.0 to 0.167.0, all pinned by digest. This clears the critical image scan findings.
+- Build the Elasticsearch document in the collector, because the newer exporter no longer writes the nested `Resource`, `Attributes` and `Body` objects by default. Saved queries and `es-gather.py` work unchanged.
+- Update the bundled dashboard so that Kibana 8.19 can open it.
+- Keep dots in header, tag and token names. The old exporter split a header such as `X.Request.Id` into nested objects.
+- Upgrading restarts Elasticsearch, which deletes stored traffic because this demo keeps its data in an `emptyDir`. Export anything you need with `es-gather.py` first.
+
 ## [1.0.2] - 2026-12-30
 
 - Use a valid Artifact Hub category (`monitoring-logging`) so the chart is listed.
