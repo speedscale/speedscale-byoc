@@ -5,6 +5,40 @@ entries:
       artifacthub.io/category: storage
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:42.80739191Z"
+    description: 'Speedscale BYOC → OTel Collector → Azure Blob Storage. The collector''s
+      azureblob exporter writes OTLP-JSON blobs to your container; no in-cluster storage.
+      Pairs with the Speedscale Operator chart (installed separately into the `speedscale`
+      namespace); this chart installs only the in-cluster pipeline that receives RRPairs
+      from the Forwarder''s byoc_azure exporter and ships them to long-term object
+      storage. '
+    digest: bbccd8d65f8678007e95b6921f09614d4b678ea2e162593daa60719ce82fc26f
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - azure
+    - azure-blob-storage
+    - opentelemetry
+    - azureblob
+    - archive
+    - data-lake
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: azureblob
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/azureblob
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/azureblob-1.3.0/azureblob-1.3.0.tgz
+    version: 1.3.0
+  - annotations:
+      artifacthub.io/category: storage
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
     appVersion: 0.160.0
     created: "2026-12-30T23:23:11.268630805Z"
     description: 'Speedscale BYOC → OTel Collector → Azure Blob Storage. The collector''s
@@ -173,6 +207,25 @@ entries:
     version: 1.0.0
   datadog:
   - apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:43.022876397Z"
+    description: Dedicated Speedscale BYOC channel for Datadog logs, traces, and metrics.
+    digest: a367fb216488b01d5ddd8bb6aa950c1df35d200aae1550528e4e28158c5c3d66
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - datadog
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+    name: datadog
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/datadog-1.4.0/datadog-1.4.0.tgz
+    version: 1.4.0
+  - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-09-18T11:32:33.864531361Z"
     description: Dedicated Speedscale BYOC channel for Datadog logs, traces, and metrics.
@@ -249,6 +302,26 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/datadog-1.0.0/datadog-1.0.0.tgz
     version: 1.0.0
   dynatrace:
+  - apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:43.27110036Z"
+    description: Dedicated Speedscale BYOC channel for Dynatrace logs, traces, and
+      metrics.
+    digest: 7ba5cdd820b5396763138a356071fe1d85b1c418fcff368965605b51de706675
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - dynatrace
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+    name: dynatrace
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/dynatrace-1.4.0/dynatrace-1.4.0.tgz
+    version: 1.4.0
   - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-09-18T11:32:34.018278224Z"
@@ -553,6 +626,40 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: 2.1.0
+    created: "2026-12-31T17:21:43.466578566Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Amazon
+      S3. The chart name/path are legacy compatibility names from the prior Fluent
+      Bit implementation. The collector''s native awss3 exporter writes OTLP-JSON
+      objects directly to S3. Supports both static IAM credentials (Secret) and EKS
+      IRSA (no credentials in cluster). No Fluent Bit required. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace). '
+    digest: 161535b7886d3a5d7a5721934f6f92eb90244f9ad4bdd4d2f29340ff1b85f5cf
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - s3
+    - aws
+    - opentelemetry
+    - awss3
+    - archive
+    - data-lake
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: fluentbit-s3
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/fluentbit-s3
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/fluentbit-s3-2.4.0/fluentbit-s3-2.4.0.tgz
+    version: 2.4.0
+  - annotations:
+      artifacthub.io/category: storage
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.1.0
     created: "2026-12-30T23:23:11.950796402Z"
     description: 'Speedscale BYOC reference architecture — OTel Collector → Amazon
       S3. The chart name/path are legacy compatibility names from the prior Fluent
@@ -815,6 +922,16 @@ entries:
     version: 1.0.0
   gcs:
   - apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:43.703535292Z"
+    description: Native Google Cloud Storage traffic archive.
+    digest: 392c51164293a76a96f506f0711de15e07f11adcb97450306ee91234e9ec7afe
+    name: gcs
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/gcs-1.5.0/gcs-1.5.0.tgz
+    version: 1.5.0
+  - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-12-22T21:01:18.790429459Z"
     description: Native Google Cloud Storage traffic archive.
@@ -876,6 +993,36 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/gcs-datadog-0.1.0/gcs-datadog-0.1.0.tgz
     version: 0.1.0
   grafana:
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.0.0
+    created: "2026-12-31T17:21:44.003094705Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Loki →
+      Grafana. Single-node demo stack sized for minikube. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace); this
+      chart installs only the backend that receives RRPair logs from the Forwarder''s
+      byoc_grafana exporter. '
+    digest: 234f6f33e41f3eee62c613324a852a5f94efe1809f9283f55eac4fe38e9a03a9
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - loki
+    - grafana
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: grafana
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/grafana
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/grafana-2.1.0/grafana-2.1.0.tgz
+    version: 2.1.0
   - annotations:
       artifacthub.io/category: monitoring-logging
       artifacthub.io/license: Apache-2.0
@@ -993,6 +1140,28 @@ entries:
     version: 1.0.0
   kafka:
   - apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:44.235410322Z"
+    description: Speedscale BYOC OTLP logs bridge for Kafka security and data pipelines.
+    digest: 78f652e4d6d48789cc6d97ea1717f066c549f6d8bba97bed4d2f58815133d349
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - kafka
+    - security
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+    name: kafka
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/kafka
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/kafka-1.1.0/kafka-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-09-17T23:23:55.420381853Z"
     description: Speedscale BYOC OTLP logs bridge for Kafka security and data pipelines.
@@ -1015,6 +1184,26 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/kafka-1.0.0/kafka-1.0.0.tgz
     version: 1.0.0
   newrelic:
+  - apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:44.44178157Z"
+    description: Dedicated Speedscale BYOC channel for New Relic logs, traces, and
+      metrics.
+    digest: 6a183e8ca2eed58334e17918eaa198eb4354b1a659b080b71552605ba616b47e
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - newrelic
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+    name: newrelic
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/newrelic-1.4.0/newrelic-1.4.0.tgz
+    version: 1.4.0
   - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-09-18T11:32:34.300059868Z"
@@ -1076,6 +1265,34 @@ entries:
     - https://github.com/speedscale/speedscale-byoc/releases/download/newrelic-1.0.0/newrelic-1.0.0.tgz
     version: 1.0.0
   otlp:
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.0.0
+    created: "2026-12-31T17:21:44.641472164Z"
+    description: Generic Speedscale BYOC OTLP logs channel for backends without a
+      dedicated chart.
+    digest: 62d74f7ece41a38e984dfd837937e06a5b4a6dd37dae0f78d991a2768a58c4af
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - otlp
+    - opentelemetry
+    - honeycomb
+    - logs
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: otlp
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/otlp
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/otlp-2.1.0/otlp-2.1.0.tgz
+    version: 2.1.0
   - annotations:
       artifacthub.io/category: monitoring-logging
       artifacthub.io/license: Apache-2.0
@@ -1201,6 +1418,28 @@ entries:
     version: 1.0.0
   splunk:
   - apiVersion: v2
+    appVersion: 0.167.0
+    created: "2026-12-31T17:21:44.84071178Z"
+    description: Dedicated Speedscale BYOC security channel for Splunk HEC.
+    digest: d03eed1f51c9abac57c1012798cad18520ee236126d0020613d7c6f15120e496
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - splunk
+    - security
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+    name: splunk
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/splunk
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/splunk-1.1.0/splunk-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
     appVersion: 0.160.0
     created: "2026-09-17T23:23:55.963584706Z"
     description: Dedicated Speedscale BYOC security channel for Splunk HEC.
@@ -1222,4 +1461,4 @@ entries:
     urls:
     - https://github.com/speedscale/speedscale-byoc/releases/download/splunk-1.0.0/splunk-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-30T23:23:12.156717495Z"
+generated: "2026-12-31T17:21:44.840847623Z"
