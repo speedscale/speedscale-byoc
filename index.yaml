@@ -408,6 +408,36 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-31T21:29:23.754160314Z"
+    description: 'Speedscale BYOC reference architecture — OTel Collector → Elasticsearch
+      → Kibana. Single-node demo stack sized for minikube. Pairs with the Speedscale
+      Operator chart (installed separately into the `speedscale` namespace); this
+      chart installs only the backend that receives RRPair logs from the Forwarder''s
+      byoc_es exporter. '
+    digest: acf383804a1925921668ddfc2c3b27aca679f495ec278079e162ecbe143eec36
+    home: https://github.com/speedscale/speedscale-byoc
+    keywords:
+    - speedscale
+    - byoc
+    - elasticsearch
+    - kibana
+    - opentelemetry
+    maintainers:
+    - email: support@speedscale.com
+      name: Speedscale
+      url: https://speedscale.com
+    name: elasticsearch
+    sources:
+    - https://github.com/speedscale/speedscale-byoc/tree/main/charts/elasticsearch
+    type: application
+    urls:
+    - https://github.com/speedscale/speedscale-byoc/releases/download/elasticsearch-1.1.0/elasticsearch-1.1.0.tgz
+    version: 1.1.0
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-12-30T23:23:11.511300694Z"
     description: 'Speedscale BYOC reference architecture — OTel Collector → Elasticsearch
       → Kibana. Single-node demo stack sized for minikube. Pairs with the Speedscale
@@ -1461,4 +1491,4 @@ entries:
     urls:
     - https://github.com/speedscale/speedscale-byoc/releases/download/splunk-1.0.0/splunk-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-31T17:21:44.840847623Z"
+generated: "2026-12-31T21:29:23.754236959Z"
