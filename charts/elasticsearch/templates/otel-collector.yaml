@@ -17,13 +17,30 @@ data:
             endpoint: 0.0.0.0:4318
 
     processors:
-      batch: {}
+      # bodymap indexes the log body as the whole document, so build the
+      # Resource/Attributes/Body document that the Kibana dashboard and
+      # es-gather.py read. The exporter's `none` mode writes flat dotted keys.
+      transform/document:
+        error_mode: propagate
+        log_statements:
+          - set(log.time, log.observed_time) where log.time_unix_nano == 0
+          - >-
+            set(log.body, {
+            "@timestamp": FormatTime(log.time, "%Y-%m-%dT%H:%M:%S.%fZ"),
+            "Resource": resource.attributes,
+            "Scope": {"name": scope.name, "version": scope.version},
+            "Attributes": log.attributes,
+            "SeverityNumber": log.severity_number,
+            "SeverityText": log.severity_text,
+            "Body": log.body})
 
     exporters:
       elasticsearch:
         endpoints:
           - http://elasticsearch.{{ .Release.Namespace }}.svc.cluster.local:9200
         logs_index: {{ .Values.logsIndex }}
+        mapping:
+          allowed_modes: [bodymap]
       debug:
         verbosity: basic
 
@@ -38,7 +55,7 @@ data:
       pipelines:
         logs:
           receivers: [otlp]
-          processors: [batch]
+          processors: [transform/document]
           exporters: [elasticsearch, debug]
 ---
 apiVersion: apps/v1
