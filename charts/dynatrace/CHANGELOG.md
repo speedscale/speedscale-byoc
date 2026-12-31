@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.0] - 2026-12-31
+
+- Upgrade the collector to digest-pinned 0.167.0, which clears the critical and high image scan findings in 0.160.0.
+
 ## [1.3.0] - 2026-09-18
 
 - Add readable RRPair summaries and explicit source, destination, protocol, command, and status attributes.

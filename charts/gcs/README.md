@@ -198,7 +198,7 @@ proxymock import gcs --bucket-from-cluster --bucket-namespace byoc-gcs \
 
 Send traced and untraced records, including records with identical timestamps, and verify every UUID and payload survives export and import. Monitor exporter failures and queue saturation. Retries do not expire, collector restarts can lose records from the default memory queue, and retries can create duplicates.
 
-The collector image is pinned in `values.yaml`. Review the [GCS exporter configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.160.0/exporter/googlecloudstorageexporter) before upgrading.
+The collector image is pinned in `values.yaml`. Review the [GCS exporter configuration](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.167.0/exporter/googlecloudstorageexporter) before upgrading.
 
 ## Migration from `fluentbit-gcs`
 

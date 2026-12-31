@@ -224,4 +224,4 @@ See [`scripts/README.md`](../../scripts/README.md) for all filter flags and work
 | `image.loki` | `grafana/loki:3.5.5` | Loki container image |
 | `image.grafana` | `grafana/grafana:11.1.4` | Grafana container image |
 | `image.prometheus` | `prom/prometheus:v2.54.1` | Prometheus container image |
-| `image.otelCollector` | digest-pinned `otel/opentelemetry-collector-contrib:0.160.0` | OTel Collector image |
+| `image.otelCollector` | digest-pinned `otel/opentelemetry-collector-contrib:0.167.0` | OTel Collector image |
